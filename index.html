@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayank Golhar · Computer Vision Researcher</title><meta name="description" content="Mayank Golhar’s research on 3D computer vision, generative video, and endoscopic imaging at Johns Hopkins."><style>:root {
+  color-scheme: light;
+  --paper: #fdfcf9;
+  --ink: #282923;
+  --muted: #555951;
+  --link: #275e55;
+  --rule: #d8d9cd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Georgia, "Times New Roman", serif; }
+main, footer { width: min(1080px, calc(100% - 44px)); margin: auto; }
+main { padding-top: 58px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.16; font-weight: normal; }
+h1 { font-size: clamp(38px, 5vw, 53px); letter-spacing: -.045em; margin-bottom: 18px; }
+h2 { font-size: 32px; letter-spacing: -.035em; }
+h3 { font-size: 24px; }
+p + p { margin-top: 10px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #783e27; }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.profile { display: grid; grid-template-columns: minmax(0, 660px) 200px; gap: 38px; align-items: start; }
+.portrait { display: block; margin-top: 5px; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.links { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 10px; }
+.links, .heading a, article a, figcaption, footer, .meta, .by { font: 15px/1.55 system-ui, sans-serif; }
+figcaption, .meta, .by { color: var(--muted); }
+.heading, footer { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  grid-template-areas: "visual text";
+  align-items: start;
+  gap: 28px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.featured-paper { grid-template-columns: minmax(0, 52%) minmax(0, 1fr); }
+article p { margin: 8px 0; }
+footer { border-top: 1px solid var(--rule); padding-block: 18px; font-size: 13px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 8px; background: white; }
+@media (max-width: 720px) {
+  main { padding-top: 28px; }
+  .profile { display: block; }
+  .portrait { width: 148px; margin-top: 18px; }
+  article, article.featured-paper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "visual";
+    gap: 14px;
+  }
+  .heading { flex-wrap: wrap; gap: 6px 15px; }
+}
+
+.profile nav { margin-top: 18px; gap: 8px 18px; }
+.profile nav a { display: inline-flex; align-items: center; gap: 5px; }
+.methods { color: var(--link); font: 14px/1.55 system-ui, sans-serif; }
+.methods b { color: var(--muted); font-weight: 600; margin-right: 5px; }
+article .by { font-size: 14px; }
+.takeaway { margin: 10px 0; }
+
+#research { margin-top: 40px; }
+.paper-text { grid-area: text; }
+.paper-text .meta { color: var(--link); margin-bottom: 5px; font-size: 15px; }
+.paper-text .meta strong { font-weight: 750; }
+.paper-visual { grid-area: visual; margin-top: 4px; }
+.paper-visual img, .paper-visual video { display: block; width: 100%; height: auto; }
+.paper-visual video { background: #101110; }
+.paper-visual figcaption { font-size: 13px; margin-top: 7px; }
+.paper-visual figcaption a { font-size: inherit; }
+dialog { max-width: min(850px, 94vw); border: 1px solid var(--rule); padding: 14px; background: var(--paper); }
+dialog::backdrop { background: #141812bf; }
+dialog form { text-align: right; margin-bottom: 8px; }
+dialog img { display: block; max-width: 100%; max-height: 78vh; object-fit: contain; }
+dialog button { padding: 4px 10px; cursor: pointer; }
+
+[hidden] {display:none!important}
+@media(min-width:721px){.profile {grid-template-columns:minmax(0,1fr) 208px; gap:7%}article,article.featured-paper {grid-template-columns: minmax(0,38%) minmax(0,1fr);gap:4%}}
+.hiring {margin-top:16px}
+.filters {display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.filters button, dialog button {background:transparent;border:1px solid var(--rule);border-radius:5px;color:var(--link);font:500 14px/1.4 system-ui,sans-serif;padding:7px 11px;cursor:pointer}
+.filters button:hover {border-color:var(--link)}
+.filters button[aria-pressed=true] {background:var(--link);border-color:var(--link);color:white}
+.takeaway strong {color:#194f46}
+.paper-visual img,.paper-visual video {border-radius:4px}
+.paper-visual a[aria-label] {cursor:zoom-in}
+article:last-child{border-bottom:0}
+@media(max-width:720px){body{font-size:17px}main,footer{width:calc(100% - 32px)}.portrait{width:22%;margin:0 0 8px 12px;float:right}.profile{display:flow-root}h1{font-size:clamp(26px,7vw,38px)}h3{font-size:22px}.filters button{font-size:13px;padding:6px 8px}}
+@media(max-width:720px){.profile{display:flow-root}.profile>div{display:contents}}@media(min-width:721px){.profile>div{grid-column:1;grid-row:1}.portrait{grid-column:2;grid-row:1}}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="profile" aria-labelledby="name">
+<img class="portrait" src="media/mayank-golhar-headshot.jpg" alt="Mayank Golhar"><div><h1 id="name">Mayank V. Golhar</h1>
+<p>I’m a final-year PhD student at Johns Hopkins University working on <strong>3D computer vision and generative AI</strong>, advised by <a href="https://durr.jhu.edu/">Prof. Nicholas Durr</a>.</p>
+<p>My research spans the full machine learning pipeline, from building physical and synthetic datasets to training and evaluating vision models. I work on <strong>video diffusion, sim-to-real transfer, and 3D reconstruction</strong>, primarily in endoscopy. More recently, I’ve been exploring how 3D geometry and spatial memory can improve consistency in long-horizon video generation.</p>
+<p>I co-created the <strong>C3VD dataset series</strong>, a set of benchmarks for 3D reconstruction in endoscopy. C3VDv2 has received over 80,000 file downloads, and our latest work on generating realistic videos of deformable anatomy was presented at NeurIPS 2026.</p>
+<p class="hiring">  <strong> I’m graduating in 2027 and looking for Research Scientist and Research Engineer roles in video generation, simulation, or 3D vision.</strong></p>
+<p>Before my PhD, I earned an M.S.E. in Electrical and Computer Engineering at Johns Hopkins and worked on ultrasound imaging algorithms at Samsung Research Institute Bangalore. I completed my B.Tech. in Electronics and Communication Engineering at IIT Guwahati.</p>
+<p>Outside the lab, I enjoy playing volleyball with friends and running in Baltimore.</p>
+<nav class="links" aria-label="Profile links"><a href="mailto:m.golhar@jhmi.edu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 6 7 5 7-5"/></svg>Email</a><a download="Mayank-Golhar-CV.pdf" href="media/Mayank-Golhar-CV.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h7l4 4v12H5z M12 2v5h4 M8 10h5 M8 13h4"/></svg>CV</a><a href="https://scholar.google.com/citations?user=FjX3JAEAAAAJ&amp;hl=en"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m1 8 9-5 9 5-9 5z M5 11v3q5 5 10 0v-3"/></svg>Google Scholar</a><a href="https://www.linkedin.com/in/mayank-golhar/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 9v6 M6 6v.5 M10 15V9 M10 11q4-5 4 1v3"/></svg>LinkedIn</a></nav>
+</div>
+
+</section>
+
+<section id="research"><div class="heading"><h2>Selected research</h2><a href="https://scholar.google.com/citations?user=FjX3JAEAAAAJ&amp;hl=en">All publications</a></div>
+<div class="filters" role="group" aria-label="Filter research by topic" hidden>
+<button data-key="all" aria-pressed="true">All research</button>
+<button data-key="video" aria-pressed="false">Video generation</button>
+<button data-key="data" aria-pressed="false">Simulation &amp; datasets</button>
+<button data-key="geometry" aria-pressed="false">3D vision</button>
+<button data-key="analysis" aria-pressed="false">Segmentation &amp; classification</button>
+</div>
+<div id="research-papers">
+<article id="defcol" data-topics="video data geometry" class="featured-paper">
+  <div class="paper-text"><div class="meta"><strong>NeurIPS 2026</strong> · Evaluations &amp; Datasets</div><h3>C3VD-DEFCOL: A Deformable Colonoscopy Dataset with Time-Resolved 3D Ground Truth and Realistic Appearance</h3><p class="by">Ethan Luk*, <strong>Mayank V. Golhar*</strong>, Anthony Song, Raúl Iranzo, Víctor M. Batlle, Lalithkumar Seenivasan, José M. M. Montiel, and Nicholas J. Durr · *Equal contribution</p>
+  <p class="takeaway">We built a sim-to-real pipeline that turns simulations of deforming anatomy into realistic colonoscopy videos with 3D labels. I adapted the LTX-2.3 video diffusion model with LoRA to generate the appearance of tissue from simulated geometry. We released <strong>248 videos with 20,768 frames</strong> across 19 colon geometries and five deformation regimes. Training a depth estimator on these videos <strong>reduced absolute relative depth error by about 40%</strong> compared with training on other synthetic datasets.</p>
+  <p class="methods"><b>Sim-to-real video generation</b> · LoRA fine-tuning · Deformable 3D reconstruction · Depth estimation</p>
+  <div class="links"><a href="https://arxiv.org/abs/2606.07891">Paper</a><a href="https://neurips.cc/virtual/2026/loc/atlanta/poster/139182">NeurIPS poster</a><a href="https://durrlab.github.io/C3VDv3/">Project and videos</a></div></div>
+  <figure class="paper-visual"><video autoplay controls playsinline muted loop preload="metadata" poster="media/c3vd-defcol-poster.jpg" aria-label="C3VD-DEFCOL deformable colonoscopy demo with paired ground truth"><source src="media/c3vd-defcol-preview.mp4" type="video/mp4"><a href="media/c3vd-defcol-preview.mp4">Open the clip</a></video><figcaption>Generated video with synchronized depth, surface normals, and optical flow.</figcaption></figure>
+</article>
+<article id="c3vdv2" data-topics="data geometry" class="featured-paper">
+  <div class="paper-text"><div class="meta"><strong>Scientific Data</strong> · 2026</div><h3>C3VDv2 - Colonoscopy 3D video dataset with enhanced realism</h3><p class="by"><strong>Mayank V. Golhar</strong>, Lucas Sebastian Galeano Fretes, Loren Ayers, Venkata S. Akshintala, Taylor L. Bobrow, and Nicholas J. Durr</p>
+  <p class="takeaway">Built physical colon phantoms and used 2D–3D registration to align colonoscopy recordings with their 3D models. Released an endoscopic reconstruction benchmark with <strong>192 videos and 169,371 frames</strong>, including sequences paired with depth, optical flow, and camera poses. The C3VDv2 release has recorded <strong>80,000+ file downloads</strong>.</p>
+  <p class="methods"><b>3D reconstruction datasets</b> · Camera calibration · 2D–3D registration · Benchmark design</p>
+  <div class="links"><a href="https://doi.org/10.1038/s41597-026-07471-1">Paper</a><a href="https://doi.org/10.7281/T1/JC64MK">Dataset</a><a href="https://durrlab.github.io/C3VDv2/">Project</a></div></div>
+  <figure class="paper-visual"><video autoplay controls playsinline muted loop preload="metadata" poster="media/c3vdv2-poster.jpg" aria-label="C3VDv2 phantom colonoscopy with depth, surface normals, optical flow, and camera motion"><source src="media/c3vdv2-preview.mp4" type="video/mp4"><a href="media/c3vdv2-preview.mp4">Open the clip</a></video><figcaption>Phantom colonoscopy with paired ground truth. <a href="https://www.youtube.com/watch?v=lFLh3qCNFyA">Watch the water-jet and lens-cleaning demo</a>.</figcaption></figure>
+</article>
+<article id="illumination" data-topics="video">
+  <div class="paper-text"><div class="meta"><strong>Manuscript</strong> · Under review</div><h3>Illumination-Aware Spatial Memory for Long-Horizon Colonoscopy Video Generation</h3><p class="by"><strong>Mayank V. Golhar</strong>, et al.</p>
+  <p class="takeaway">I developed an illumination-aware spatial memory mechanism for long-horizon video diffusion. Previously generated frames are retrieved using camera poses, normalized using an endoscopic lighting model, and reprojected and relit for the target viewpoint. This reduced appearance error when revisiting previously observed surfaces by 19.9% on C3VD and 27.3% on RealSynCol compared with generation without memory.</p>
+  <p class="methods"><b>Long-horizon video generation</b> · Pose-based retrieval · Multi-view reprojection · Inverse rendering</p>
+  </div>
+  <figure class="paper-visual"><a href="media/illumination-aware-figure-1.png" aria-label="Enlarge figure: Reference frames, generated revisits, and error maps on RealSynCol and C3VD"><img loading="lazy" src="media/illumination-aware-figure-1.png" alt="Reference frames, generated revisits, and error maps on RealSynCol and C3VD"></a><figcaption>Return-pass frames and error maps comparing no memory, RGB memory, and relit memory.</figcaption></figure>
+</article>
+<article id="eccv" data-topics="geometry">
+  <div class="paper-text"><div class="meta"><strong>ECCV 2026</strong> · AI4M3D workshop · Oral</div><h3>What Breaks Under Colonoscopy Artifacts? A Matched Benchmark of Appearance, Geometry, and Registrability in Gaussian-Splatting 3D Reconstruction</h3><p class="by"><strong>Mayank V. Golhar</strong> and Nicholas J. Durr</p>
+  <p class="takeaway">Compared Gaussian splatting methods on matched clean and debris-filled recordings of the same anatomy. Evaluated image quality, depth error, and camera tracking separately to identify where each method struggled.</p>
+  <p class="methods"><b>3D reconstruction under difficult imaging conditions</b> · 3D Gaussian splatting · Camera pose evaluation · Deformable 3D reconstruction</p>
+  <div class="links"><a href="https://openreview.net/forum?id=l7Jp8uEMzt">Paper</a><a href="https://ai4m3d.github.io/#schedule">Workshop program</a></div></div>
+  <figure class="paper-visual"><a href="media/eccv-artifact-comparison.jpg" aria-label="Enlarge figure: Matched clean and artifact frames for debris, blood, foam, liquid, lens cleaning, and submersion"><img loading="lazy" src="media/eccv-artifact-comparison.jpg" alt="Matched clean and artifact frames for debris, blood, foam, liquid, lens cleaning, and submersion"></a><figcaption>Matched clean and artifact views of the same anatomy.</figcaption></figure>
+</article>
+<article id="half-sam" data-topics="analysis">
+  <div class="paper-text"><div class="meta"><strong>MICCAI 2025</strong> · Oral presentation</div><h3>HalF-SAM: SAM-Based Haustral Fold Detection in Colonoscopy with Debris Suppression and Temporal Consistency</h3><p class="by"><strong>Mayank Golhar*</strong>, Luojie Huang*, and Nicholas J. Durr · *Equal contribution</p>
+  <p class="takeaway">We adapted SAM 2 for temporally consistent detection of colon folds in videos containing debris and specular reflections. The model uses multi-layer temporal memory. It improved the boundary F-score (ODS) by ~<strong>50% relative to the prior baseline</strong>.</p>
+  <p class="methods"><b>Video segmentation</b> · SAM 2 · Temporal consistency · Boundary evaluation</p>
+  <div class="links"><a href="https://papers.miccai.org/miccai-2025/paper/4509_paper.pdf">Paper</a><a href="https://github.com/DurrLab/HalFSAM">Code</a></div></div>
+  <figure class="paper-visual"><a href="media/half-sam-figure-1.png" aria-label="Enlarge figure: HalF-SAM architecture with a frame encoder, edge memory, and a haustral fold decoder"><img loading="lazy" src="media/half-sam-figure-1.png" alt="HalF-SAM architecture with a frame encoder, edge memory, and a haustral fold decoder"></a><figcaption>HalF-SAM architecture with a SAM-based encoder, temporal edge memory, and fold decoder.</figcaption></figure>
+</article>
+<article id="gan-inversion" data-topics="data analysis">
+  <div class="paper-text"><div class="meta"><strong>IEEE JBHI</strong> · Online 2024</div><h3>GAN Inversion for Data Augmentation to Improve Colonoscopy Lesion Classification</h3><p class="by"><strong>Mayank V. Golhar</strong>, Taylor L. Bobrow, Saowanee Ngamruengphong, and Nicholas J. Durr</p>
+  <p class="takeaway">I used GAN inversion to map real images into StyleGAN-ADA’s latent space, then varied lesion size and transferred appearance between white-light and narrow-band images. These augmentations improved polyp classification <strong>sensitivity by 4.9%</strong> over other augmentation methods.</p>
+  <p class="methods"><b>Synthetic data augmentation</b> · GAN inversion · Latent-space interpolation · Domain generalization</p>
+  <div class="links"><a href="https://doi.org/10.1109/JBHI.2024.3397611">Paper</a><a href="https://github.com/DurrLab/GAN-Inversion">Code</a></div></div>
+  <figure class="paper-visual"><a href="media/gan-inversion-style-transfer.jpg" aria-label="Enlarge figure: Examples of style transfer between white-light and narrow-band endoscopy"><img loading="lazy" src="media/gan-inversion-style-transfer.jpg" alt="Examples of style transfer between white-light and narrow-band endoscopy"></a><figcaption>Appearance transfer between two imaging modes.</figcaption></figure>
+</article>
+<article id="c3vd" data-topics="geometry data">
+  <div class="paper-text"><div class="meta"><strong>Medical Image Analysis</strong> · 2023</div><h3>Colonoscopy 3D video dataset with paired depth from 2D-3D registration</h3><p class="by">Taylor L. Bobrow, <strong>Mayank Golhar</strong>, Rohan Vijayan, Venkata S. Akshintala, Juan R. Garcia, and Nicholas J. Durr</p>
+  <p class="takeaway">We built the original C3VD benchmark to measure how accurately algorithms reconstruct 3D surfaces from monocular video. We paired colonoscope recordings of physical models with reference depth, surface normals, optical flow, and camera poses. The paper has received <strong>200+ citations</strong>.</p>
+  <p class="methods"><b>3D reconstruction datasets</b> · Multi-view geometry · Pose estimation · Dense ground truth</p>
+  <div class="links"><a href="https://doi.org/10.1016/j.media.2023.102956">Paper</a><a href="https://durrlab.github.io/C3VD/">Project</a><a href="https://github.com/DurrLab/C3VD">Code</a></div></div>
+  <figure class="paper-visual"><video autoplay controls playsinline muted loop preload="metadata" poster="media/c3vd-poster.jpg" aria-label="C3VD phantom video with synchronized depth, surface normals, and optical flow"><source src="media/c3vd-phantom-preview.mp4" type="video/mp4"><a href="media/c3vd-phantom-preview.mp4">Open the clip</a></video><figcaption>Top row: RGB and depth. Bottom row: surface normals and optical flow.</figcaption><!-- Clip and poster: adapted from Bobrow, Golhar, and the C3VD team (https://durrlab.github.io/C3VD/), CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). --></figure>
+</article>
+<article id="ieee-access" data-topics="analysis">
+  <div class="paper-text"><div class="meta"><strong>IEEE Access</strong> · Online 2020</div><h3>Improving Colonoscopy Lesion Classification Using Semi-Supervised Deep Learning</h3><p class="by"><strong>Mayank Golhar</strong>, Taylor L. Bobrow, Mirmilad Pourmousavi Khoshknab, Simran Jit, Saowanee Ngamruengphong, and Nicholas J. Durr</p>
+  <p class="takeaway">I trained a model to solve jigsaw puzzles from unlabeled endoscopy images before fine-tuning it to classify lesions with limited annotations.</p>
+  <p class="methods"><b>Semi-supervised learning</b> · Self-supervised pretraining · Transfer learning · Low-label classification</p>
+  <div class="links"><a href="https://doi.org/10.1109/ACCESS.2020.3047544">Paper</a></div></div>
+  <figure class="paper-visual"><a href="media/jigsaw-pretraining.jpg" aria-label="Enlarge figure: Jigsaw pretraining and supervised lesion classification diagram"><img loading="lazy" src="media/jigsaw-pretraining.jpg" alt="Jigsaw pretraining and supervised lesion classification diagram"></a><figcaption>Learning from labeled and unlabeled endoscopy images.</figcaption></figure>
+</article>
+</div>
+</section>
+</main><footer>Mayank V. Golhar · Baltimore, MD</footer>
+<dialog id="figure-viewer" aria-label="Enlarged research figure"><form method="dialog"><button>Close</button></form><img alt=""></dialog><script>
+const viewer = document.querySelector("#figure-viewer");
+const fullImage = viewer.querySelector("img");
+document.querySelectorAll(".paper-visual a[aria-label^='Enlarge']").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    fullImage.src = link.href;
+    fullImage.alt = link.querySelector("img").alt;
+    viewer.showModal();
+  });
+});
+
+const filters = document.querySelector('.filters');
+const paperList = document.querySelector('#research-papers');
+const papers = Array.from(paperList.children);
+const preferredOrder = {
+  data: ['defcol', 'c3vdv2', 'c3vd', 'gan-inversion'],
+  geometry: ['eccv', 'c3vdv2', 'defcol', 'c3vd'],
+};
+
+filters.hidden = false;
+filters.addEventListener('click', e => {
+  const selected = e.target.dataset.key;
+  if (!selected) return;
+  for (const button of filters.children) button.setAttribute('aria-pressed', button === e.target);
+
+  const priority = preferredOrder[selected] || [];
+  const rankedPapers = priority.map(id => document.getElementById(id));
+  const orderedPapers = [...rankedPapers, ...papers.filter(paper => !priority.includes(paper.id))];
+
+  let next = null;
+  orderedPapers.reverse().forEach(paper => {
+    paper.hidden = selected !== 'all' && !paper.dataset.topics.split(' ').includes(selected);
+    if (paper.nextElementSibling !== next) paperList.insertBefore(paper, next);
+    next = paper;
+  });
+});
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('video').forEach(v => {
+  v.muted = true;
+  v.autoplay = false;
+  let visible = false, pausedByUser = false;
+  function sync() {
+    if (!visible || motion.matches || document.hidden) v.pause();
+    else if (!pausedByUser) v.play().catch(()=>{});
+  }
+  v.addEventListener('pause', () => {
+    if (visible && !motion.matches && !document.hidden) pausedByUser = true;
+  });
+  v.addEventListener('play', () => {pausedByUser = false;});
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .2;
+    sync();
+  }, {threshold:[0,.2]}).observe(v);
+});
+</script></body></html>
